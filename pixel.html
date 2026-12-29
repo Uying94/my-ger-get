@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>麥擱假！PIXEL 手機派對版</title>
+<style>
+  :root {
+    --bg-green: #69b14c;
+    --bg-green-dark: #4f8c37;
+    --holder-shell: #dde4d9;
+    --holder-slot: #c5cfc0;
+    --card-yellow: #f7d126;
+    --card-green: #8ee045;
+    --card-red: #f0483e;
+    --card-black: #1c201b;
+    --ink: #1e241b;
+    --ink-soft: #485443;
+    --paper: #f7f4e8;
+    --badge-lang: #2563eb;
+    --badge-action: #dc2626;
+    --badge-behavior: #b45309;
+    --pixel-shadow: 4px 4px 0 #1e241b;
+    --pixel-shadow-sm: 2px 2px 0 #1e241b;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    color: var(--ink);
+    background-color: var(--bg-green);
+    background-image:
+      radial-gradient(rgba(30, 36, 27, 0.14) 2px, transparent 2px),
+      radial-gradient(rgba(255, 255, 255, 0.10) 1.5px, transparent 1.5px);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+  }
+
+  body.shake { animation: shakeScreen 0.35s steps(4, end); }
+  @keyframes shakeScreen {
+    0% { transform: translate(0, 0); }
+    20% { transform: translate(-6px, 3px); }
+    40% { transform: translate(6px, -3px); }
+    60% { transform: translate(-5px, -2px); }
+    80% { transform: translate(5px, 2px); }
+    100% { transform: translate(0, 0); }
+  }
+
+  .app-shell {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 10px 10px 84px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .px-box {
+    border: 3px solid var(--ink);
+    box-shadow: var(--pixel-shadow);
+    border-radius: 8px;
+  }
+
+  .px-btn {
+    border: 3px solid var(--ink);
+    box-shadow: var(--pixel-shadow-sm);
+    border-radius: 5px;
+    font-family: inherit;
+    font-weight: 900;
+    cursor: pointer;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 8px 11px;
+    font-size: 13px;
+    line-height: 1.2;
+    transition: transform 0.06s, box-shadow 0.06s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .px-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+  .px-btn:disabled {
+    background: #d5d9d2 !important;
+    color: #4b5563 !important;
+    border-color: #6b7280;
+    opacity: 0.88;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: translate(1px, 1px);
+  }
+  .px-btn-green { background: var(--card-green); }
+  .px-btn-yellow { background: var(--card-yellow); }
+  .px-btn-red { background: var(--card-red); color: #fff; }
+  .px-btn-black { background: var(--card-black); color: #ffe366; }
+  .px-btn-blue { background: #60a5fa; color: #111827; }
+
+  .top-bar {
+    background: var(--card-black);
+    color: #f7f4e8;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .brand-title { font-size: 18px; font-weight: 900; color: var(--card-yellow); letter-spacing: 0.5px; }
+  .brand-sub { font-size: 11px; color: #d1d5db; font-weight: 700; }
+  .top-actions { display: flex; align-items: center; gap: 6px; }
+  .room-pill {
+    background: #334155; color: #fef08a; border: 2px solid #f7f4e8;
+    border-radius: 4px; padding: 3px 7px; font-size: 11px; font-weight: 900; white-space: nowrap;
+  }
+  .conn-dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px;
+    background: #facc15;
+  }
+  .conn-dot.online { background: #4ade80; }
+
+  .panel {
+    background: var(--paper);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .panel-title {
+    font-size: 17px; font-weight: 900; margin: 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border-bottom: 3px solid var(--ink); padding-bottom: 7px;
+  }
+
+  .avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .avatar-opt {
+    border: 3px solid var(--ink); border-radius: 6px; background: #fff;
+    padding: 8px 4px; font-size: 24px; cursor: pointer; text-align: center;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .avatar-opt.selected { background: var(--card-yellow); transform: translateY(-2px); }
+
+  .field-group { display: flex; flex-direction: column; gap: 4px; }
+  .field-label { font-size: 12px; font-weight: 900; color: var(--ink); }
+  .px-input, .px-select, .px-textarea {
+    width: 100%; border: 3px solid var(--ink); border-radius: 5px;
+    padding: 8px 10px; font-family: inherit; font-size: 14px; font-weight: 700;
+    background: #fff; color: var(--ink);
+  }
+  .px-textarea { resize: vertical; min-height: 60px; }
+
+  .room-code-box {
+    background: var(--card-black); color: var(--card-yellow);
+    border: 3px dashed var(--card-yellow); border-radius: 8px;
+    padding: 14px; text-align: center;
+  }
+  .room-code-num {
+    font-size: 38px; font-weight: 900; letter-spacing: 8px; line-height: 1.1;
+  }
+
+  /* 5-Slot Card Holder */
+  .holder-frame {
+    background: var(--holder-shell);
+    border: 4px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 6px 6px 0 var(--ink), inset 0 2px 0 rgba(255,255,255,0.65);
+    padding: 10px;
+  }
+  .holder-header {
+    border: 3px solid var(--ink); border-radius: 8px;
+    background: var(--card-green); padding: 10px 12px; margin-bottom: 10px;
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,0.12);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .holder-header.is-win { background: var(--card-black); color: #fff; }
+  .holder-title { font-size: 20px; font-weight: 900; line-height: 1.1; }
+  .mode-badge {
+    display: inline-block; font-size: 10px; font-weight: 900; padding: 2px 6px;
+    border-radius: 4px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink);
+    margin-top: 3px;
+  }
+  .stats-row { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+  .stat-pill {
+    background: var(--paper); color: var(--ink); border: 2px solid var(--ink);
+    border-radius: 4px; padding: 3px 7px; font-size: 11px; font-weight: 900; white-space: nowrap;
+  }
+  .stat-pill.reroll { background: #fef08a; }
+
+  .slots-list { display: flex; flex-direction: column; gap: 9px; }
+  .strip-wrap {
+    background: var(--holder-slot); border: 2px solid #8a9685; border-radius: 9px; padding: 3px;
+  }
+  .strip-card {
+    position: relative; border: 3px solid var(--ink); border-radius: 7px;
+    background: var(--card-yellow); color: var(--ink); padding: 9px 10px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .strip-card.status-done { background: var(--card-green); }
+  .strip-card.status-pending { background: #fde68a; border-style: dashed; }
+  .strip-card.status-secret_done { background: #93c5fd; }
+  .strip-card.status-busted { background: var(--card-red); color: #fff; }
+  .strip-card.is-special.status-active {
+    background: var(--card-black); color: #fff8dc; border-color: #facc15;
+    box-shadow: 0 0 0 2px #1e241b;
+  }
+  .strip-card.is-special.status-done { background: #15803d; color: #fef08a; border-color: #facc15; }
+
+  .strip-main { display: flex; align-items: center; gap: 8px; }
+  .strip-content { flex: 1; min-width: 0; }
+  .strip-meta {
+    display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    margin-bottom: 4px; font-size: 10px; font-weight: 900;
+  }
+  .cat-tag {
+    padding: 1px 5px; border-radius: 3px; border: 2px solid var(--ink);
+    color: #fff; background: var(--badge-lang); font-size: 10px;
+  }
+  .cat-tag.action { background: var(--badge-action); }
+  .cat-tag.behavior { background: var(--badge-behavior); }
+  .cat-tag.special { background: #000; color: #facc15; border-color: #facc15; }
+  .strip-text { font-size: 14px; font-weight: 800; line-height: 1.42; word-break: break-word; }
+  .strip-icon-col {
+    flex: 0 0 50px; height: 50px;
+    border-left: 2px dashed rgba(30,36,27,0.35);
+    padding-left: 8px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-size: 25px;
+  }
+  .strip-card.status-busted .strip-icon-col,
+  .strip-card.is-special .strip-icon-col { border-left-color: rgba(255,255,255,0.35); }
+  .strip-id { font-size: 9px; font-weight: 900; opacity: 0.72; margin-top: 2px; }
+
+  .stamp-badge {
+    position: absolute; top: -9px; right: 8px; padding: 2px 7px;
+    border: 2px solid var(--ink); border-radius: 3px; font-size: 10.5px; font-weight: 900;
+    transform: rotate(-4deg); box-shadow: 2px 2px 0 rgba(0,0,0,0.28);
+  }
+  .stamp-done { background: #16a34a; color: #fff; }
+  .stamp-busted { background: #111827; color: #fca5a5; }
+  .stamp-pending { background: #f59e0b; color: #111827; }
+  .stamp-secret { background: #1d4ed8; color: #fff; }
+
+  .strip-actions {
+    display: flex; gap: 5px; flex-wrap: wrap;
+    border-top: 2px dashed rgba(30,36,27,0.25); padding-top: 7px;
+  }
+  .strip-card.status-busted .strip-actions,
+  .strip-card.is-special .strip-actions { border-top-color: rgba(255,255,255,0.25); }
+  .strip-actions .px-btn { flex: 1 1 auto; font-size: 11.5px; padding: 6px; }
+
+  .holder-footer { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .holder-footer .px-btn { flex: 1 1 30%; font-size: 12px; padding: 8px 6px; }
+
+  .privacy-cover {
+    background: var(--card-black); color: var(--card-yellow);
+    border: 3px dashed var(--card-yellow); border-radius: 8px;
+    padding: 46px 16px; text-align: center; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+
+  .pending-banner {
+    background: #fef08a; border: 3px solid var(--ink); border-radius: 8px;
+    box-shadow: var(--pixel-shadow-sm); padding: 9px 10px;
+    display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; font-weight: 800;
+  }
+
+  .log-item {
+    border: 2px solid var(--ink); border-radius: 5px; padding: 7px 9px;
+    background: #fff; font-size: 12px; line-height: 1.4;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .log-item.success { background: #dcfce7; }
+  .log-item.busted { background: #fee2e2; }
+  .log-item.miss { background: #fef3c7; }
+  .log-item.special { background: #1c201b; color: #fde047; }
+
+  .filter-row { display: flex; gap: 5px; flex-wrap: wrap; }
+  .filter-row .px-btn { font-size: 11.5px; padding: 5px 8px; }
+  .filter-row .px-btn.is-on { background: var(--card-black); color: var(--card-yellow); }
+
+  /* Bottom Navigation: ONLY 3 tabs (no deck browser!) */
+  .bottom-nav {
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: 0;
+    width: 100%; max-width: 480px; background: var(--card-black);
+    border-top: 4px solid var(--ink);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; z-index: 40;
+  }
+  .nav-btn {
+    border: 2px solid #4b5563; border-radius: 5px; background: #2b3129; color: #e5e7eb;
+    font-family: inherit; font-size: 12px; font-weight: 900; padding: 7px 4px;
+    cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative;
+  }
+  .nav-btn.active { background: var(--card-yellow); color: var(--ink); border-color: var(--ink); }
+  .nav-btn .ico { font-size: 16px; line-height: 1; }
+  .notif-dot {
+    display: inline-block; min-width: 16px; height: 16px; padding: 0 4px;
+    border-radius: 99px; background: var(--card-red); color: #fff;
+    font-size: 10px; line-height: 16px; text-align: center;
+    border: 2px solid var(--ink); font-weight: 900;
+  }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,20,14,0.74);
+    z-index: 80; display: flex; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-card {
+    width: 100%; max-width: 430px; max-height: 86vh; overflow-y: auto;
+    background: var(--paper); border: 4px solid var(--ink); border-radius: 10px;
+    box-shadow: 7px 7px 0 var(--ink); padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .modal-head {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 3px solid var(--ink); padding-bottom: 6px;
+  }
+  .modal-title { font-size: 16px; font-weight: 900; margin: 0; }
+
+  .toast-wrap {
+    position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+    z-index: 120; width: calc(100% - 24px); max-width: 430px;
+    pointer-events: none; display: flex; flex-direction: column; gap: 6px;
+  }
+  .toast {
+    background: var(--card-black); color: var(--card-yellow);
+    border: 3px solid var(--card-yellow); box-shadow: 3px 3px 0 #1e241b;
+    border-radius: 6px; padding: 8px 12px; font-size: 12.5px; font-weight: 900; text-align: center;
+  }
+  .toast.good { background: #15803d; color: #fff; border-color: #bbf7d0; }
+  .toast.bad { background: #b91c1c; color: #fff; border-color: #fecaca; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .hidden { display: none !important; }
+  .small-hint { font-size: 11px; color: var(--ink-soft); font-weight: 700; line-height: 1.45; }
+  .divider { height: 2px; background: rgba(30,36,27,0.18); margin: 2px 0; }
+  .trophy-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .trophy-badge {
+    background: #fef08a; border: 2px solid var(--ink); border-radius: 4px;
+    padding: 2px 6px; font-size: 11px; font-weight: 900;
+  }
+</style>
+</head>
+<body>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<div class="app-shell">
+  <header class="top-bar px-box">
+    <div>
+      <div class="brand-title">🎮 麥擱假！PIXEL</div>
+      <div class="brand-sub"><span class="conn-dot" id="connDot"></span><span id="connLabel">各自手機派對版（題庫已隱藏）</span></div>
+    </div>
+    <div class="top-actions">
+      <span class="room-pill hidden" id="roomBadge">房號 ----</span>
+      <button class="px-btn" id="soundToggleBtn" title="開關音效">🔊</button>
+    </div>
+  </header>
+
+  <main id="mainView"></main>
+</div>
+
+<nav class="bottom-nav hidden" id="bottomNav" aria-label="主選單">
+  <button class="nav-btn active" data-tab="holder"><span class="ico">🗂️</span><span>我的卡夾</span></button>
+  <button class="nav-btn" data-tab="catch">
+    <span class="ico">🚨</span><span>抓包</span>
+    <span class="notif-dot hidden" id="catchTabBadge" style="position:absolute;top:2px;right:14px;">0</span>
+  </button>
+  <button class="nav-btn" data-tab="settings"><span class="ico">⚙️</span><span>房主/設定</span></button>
+</nav>
+
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <div class="modal-card" id="modalCard"></div>
+</div>
+
+<script>
+(() => {
+  // === 1. Firebase Realtime Database 網址設定 ===
+  // 只要把免費的 Firebase Realtime Database 網址填在這裡，例如：
+  // "https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app"
+  // 並上傳到 GitHub Pages / Netlify / Cloudflare Pages，所有朋友就能各自用手機掃房號即時連線！
+  const DEFAULT_FIREBASE_DB_URL = "https://my-ger-get-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+  // === 2. 內建 220 張原創秘密任務卡（玩家介面已完全隱藏，不會看到題庫列表） ===
+  const SECRET_POOL = [{"id": "L01", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人說出「真的假的」或「騙人」", "author": "驚訝製造機"}, {"id": "L02", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人對你說出「不要」或「才不要」", "author": "拒絕大師"}, {"id": "L03", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人主動問你「幾點了？」或「現在幾點？」", "author": "時間管理員"}, {"id": "L04", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人用本名以外的稱呼（綽號、英文名）叫你", "author": "藝名經紀人"}, {"id": "L05", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人主動說出任一個台灣縣市或地名", "author": "台灣導覽員"}, {"id": "L06", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人在你講完話後回「好扯」或「誇張」", "author": "浮誇編劇"}, {"id": "L07", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人回答你一個「非時間、非價格」的數字", "author": "心算老師"}, {"id": "L08", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人對你說「對不起」或「不好意思」", "author": "禮貌協會"}, {"id": "L09", "category": "language", "categoryLabel": "語言類", "difficulty": 3, "text": "讓任一人主動誇獎你身上的東西（衣服、髮型、配件）", "author": "造型評審"}, {"id": "L10", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人說出任一種動物的名字", "author": "動物園長"}, {"id": "L11", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人用台語回你超過一個詞", "author": "在地阿伯"}, {"id": "L12", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人用英文回你超過兩個字（不含 OK／Hi）", "author": "雙語小老師"}, {"id": "L13", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人對你的提議說「隨便」或「都可以」", "author": "選擇困難症"}, {"id": "L14", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人說出「應該吧」或「好像是」", "author": "模糊學家"}, {"id": "L15", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人幫你把故意講到一半的話補完", "author": "默契測試員"}, {"id": "L16", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人主動問你「你在幹嘛？」或「怎麼了？」", "author": "關心專線"}, {"id": "L17", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人說出任一家連鎖手搖飲店的名字", "author": "手搖品鑑師"}, {"id": "L18", "category": "language", "categoryLabel": "語言類", "difficulty": 3, "text": "讓任一人主動分享他自己以前的一件糗事", "author": "黑歷史收藏家"}, {"id": "L19", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人連說兩次「對對對」或「沒錯」", "author": "點頭部隊"}, {"id": "L20", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "故意把一個超常見的成語講錯一個字，讓對方忍不住糾正你", "author": "國文小老師"}, {"id": "L21", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "聊天時突然看對方說「你剛剛有講話嗎？」，讓他回「沒有啊」或「蛤？」", "author": "耳背戰士"}, {"id": "L22", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "編一個很像真的冷知識，讓對方回「真的假的」或轉述給別人", "author": "偽維基百科"}, {"id": "L23", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人說出「我也是！」或「同感」", "author": "共鳴雷達"}, {"id": "L24", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人說出「算了」或「好啦」", "author": "佛系勸退"}, {"id": "L25", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人問你「這哪裡買的？」或「多少錢？」", "author": "團購主購"}, {"id": "L26", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人說出「等一下要吃什麼？」", "author": "晚餐指揮官"}, {"id": "L27", "category": "language", "categoryLabel": "語言類", "difficulty": 3, "text": "讓任一人主動叫你全名（連姓帶名）", "author": "訓導主任"}, {"id": "L28", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人說出「你確定？」或「真的沒問題？」", "author": "危機意識組"}, {"id": "L29", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人說出任一個明星或網紅的名字", "author": "八卦記者"}, {"id": "L30", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人對你說出「恭喜」或「好棒」", "author": "頒獎司儀"}, {"id": "L31", "category": "language", "categoryLabel": "語言類", "difficulty": 3, "text": "讓任一人主動跟你講一個諧音梗或冷笑話", "author": "台灣梗王"}, {"id": "L32", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人說出「好累」或「想回家」或「好想睡」", "author": "社畜代言人"}, {"id": "L33", "category": "language", "categoryLabel": "語言類", "difficulty": 3, "text": "讓任一人替你取一個臨時的稱號或評語", "author": "命名大師"}, {"id": "L34", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人說出「靠北」或「傻眼」或「無言」", "author": "情緒翻譯機"}, {"id": "L35", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人對你說「我教你」或「應該這樣弄」", "author": "熱心教練"}, {"id": "L36", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人說出一個「水果」的名字", "author": "果菜市場"}, {"id": "L37", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人說出「這很貴」或「超盤」", "author": "省錢達人"}, {"id": "L38", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人問你「你有看過嗎？」或「你知道嗎？」", "author": "情報交換所"}, {"id": "L39", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人在你講完後反問「然後呢？」", "author": "說書人"}, {"id": "L40", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人說出「早知道」或「早說嘛」", "author": "事後諸葛"}, {"id": "L41", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人對你說出「謝謝」以外的道謝（如「謝啦」「感恩」「太神」）", "author": "感謝祭"}, {"id": "L42", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人在句子裡提到「天氣」或「冷氣」", "author": "氣象主播"}, {"id": "L43", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人說出「太難了」或「不可能」", "author": "挑戰發起者"}, {"id": "L44", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人主動問起你在場另一位朋友的近況", "author": "八卦推手"}, {"id": "L45", "category": "language", "categoryLabel": "語言類", "difficulty": 3, "text": "讓任一人說出「我發誓」或「真的沒騙你」", "author": "法庭書記官"}, {"id": "L46", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人在你提起某食物時說「好餓」或「想吃」", "author": "宵夜惡魔"}, {"id": "L47", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人說出任一個國家的名字", "author": "環遊世界"}, {"id": "L48", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人對你說「你先」或「讓給你」", "author": "現代孔融"}, {"id": "L49", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人說出一個你今天沒提到過的顏色", "author": "調色盤"}, {"id": "L50", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人對你發出驚嘆的「哇！」或「喔～」", "author": "配音員"}, {"id": "L51", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "自創一個聽起來很專業的怪詞，誘使對方問「那是什麼意思？」", "author": "造詞協會"}, {"id": "L52", "category": "language", "categoryLabel": "語言類", "difficulty": 3, "text": "讓任一人說出「你故意的吧」或「你是不是在演」", "author": "心理測驗師"}, {"id": "L53", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人主動幫某件事打分數（例如「滿分 10 分我給 7 分」）", "author": "美食評論家"}, {"id": "L54", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人說出「我忘記了」或「記不起來」", "author": "金魚腦協會"}, {"id": "L55", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人講出某個國小／國中／高中的科目名稱", "author": "補習班老師"}, {"id": "L56", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人對你說「乖」或「辛苦了」", "author": "心靈導師"}, {"id": "L57", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人說出「好扯喔，怎麼可能」這類否認語氣", "author": "不信邪組"}, {"id": "L58", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人主動唸出現場包裝、菜單或看板上的一行字", "author": "朗讀選手"}, {"id": "L59", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人說出「無糖微冰」或任一種飲料甜度冰塊組合", "author": "飲料店店員"}, {"id": "L60", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人說出「如果是我」或「換作是我」", "author": "平行宇宙"}, {"id": "L61", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人問你一個關於「你喜歡什麼」的問題", "author": "訪談主持人"}, {"id": "L62", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人說出「拜託」或「求你」", "author": "談判專家"}, {"id": "L63", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人說出任一個交通工具的名字（捷運、高鐵、機車等）", "author": "交通警察"}, {"id": "L64", "category": "language", "categoryLabel": "語言類", "difficulty": 3, "text": "讓任一人說出「你變了」或「以前不會這樣」", "author": "回憶殺導演"}, {"id": "L65", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人說出一個「職業」名稱", "author": "人力銀行"}, {"id": "L66", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人回答你「我猜…」開頭的一句話", "author": "預言家"}, {"id": "L67", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人對你說「冷靜」或「別激動」", "author": "場控人員"}, {"id": "L68", "category": "language", "categoryLabel": "語言類", "difficulty": 1, "text": "讓任一人說出「好好笑」或「超好笑」", "author": "脫口秀演員"}, {"id": "L69", "category": "language", "categoryLabel": "語言類", "difficulty": 2, "text": "讓任一人主動數出 1 到 3（或更多）的連續數字", "author": "倒數計時器"}, {"id": "L70", "category": "language", "categoryLabel": "語言類", "difficulty": 3, "text": "讓任一人對著你講出一句電影、動漫或廣告的經典台詞", "author": "中二病友會"}, {"id": "A01", "category": "action", "categoryLabel": "動作類", "difficulty": 1, "text": "讓任一人跟你擊掌（High Five）或碰拳", "author": "慶祝隊長"}, {"id": "A02", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "盯著角落某處看，讓任一人也跟著轉頭看超過 2 秒", "author": "靈異雷達"}, {"id": "A03", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人把手機螢幕朝下蓋起來，或翻面放回桌面", "author": "專注監督員"}, {"id": "A04", "category": "action", "categoryLabel": "動作類", "difficulty": 3, "text": "讓任一人無意識模仿你的一個姿勢（托腮、翹腳、抱胸）", "author": "鏡子大師"}, {"id": "A05", "category": "action", "categoryLabel": "動作類", "difficulty": 1, "text": "讓任一人幫你拿一樣伸手可及的東西（衛生紙、飲料、筆）", "author": "指揮官"}, {"id": "A06", "category": "action", "categoryLabel": "動作類", "difficulty": 3, "text": "讓任一人忍不住打哈欠（被你傳染也算）", "author": "睡眠傳教士"}, {"id": "A07", "category": "action", "categoryLabel": "動作類", "difficulty": 1, "text": "讓任一人在跟你對話時伸手摸臉、鼻子或頭髮", "author": "微表情專家"}, {"id": "A08", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人明顯挪近或挪離你的座位", "author": "社交距離測繪"}, {"id": "A09", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人主動把桌上的某樣物品移開或擺整齊", "author": "強迫症測試"}, {"id": "A10", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人拿起你的隨身物品看或碰一下（鑰匙圈、水杯等）", "author": "鑑定師"}, {"id": "A11", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人拍你的肩膀、手臂或背一下", "author": "加油打氣團"}, {"id": "A12", "category": "action", "categoryLabel": "動作類", "difficulty": 1, "text": "讓任一人對你比出一個明確手勢（比讚、OK、比耶）", "author": "手語講師"}, {"id": "A13", "category": "action", "categoryLabel": "動作類", "difficulty": 1, "text": "讓任一人跟你乾杯（飲料、水杯、酒杯皆可）", "author": "乾杯協會"}, {"id": "A14", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人低頭檢查自己的鞋子、褲子或手錶", "author": "細節糾察隊"}, {"id": "A15", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人把身體前傾靠近你聽你講話", "author": "悄悄話顧問"}, {"id": "A16", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人雙手抱胸或插口袋持續 5 秒以上", "author": "防守陣型"}, {"id": "A17", "category": "action", "categoryLabel": "動作類", "difficulty": 3, "text": "假裝從桌上撿起不存在的小東西遞給對方，讓他真的伸手去接", "author": "默劇大師"}, {"id": "A18", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "拍對方另一側肩膀，讓他先轉向沒人的那一邊", "author": "惡作劇始祖"}, {"id": "A19", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "假裝自己背後或肩膀有東西拍不掉，讓對方伸手幫你檢查", "author": "背影救援"}, {"id": "A20", "category": "action", "categoryLabel": "動作類", "difficulty": 3, "text": "讓任一人單腳站立超過 3 秒", "author": "金雞獨立"}, {"id": "A21", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人把手舉高超過頭頂", "author": "舉手發問組"}, {"id": "A22", "category": "action", "categoryLabel": "動作類", "difficulty": 1, "text": "讓任一人跟你握手（正常握或搞笑握皆可）", "author": "外交部長"}, {"id": "A23", "category": "action", "categoryLabel": "動作類", "difficulty": 3, "text": "讓任一人朝某個地方用力吹一口氣", "author": "颱風警報"}, {"id": "A24", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人把手放到耳朵後面假裝聽不清楚", "author": "順風耳"}, {"id": "A25", "category": "action", "categoryLabel": "動作類", "difficulty": 1, "text": "讓任一人點頭連續超過 3 次", "author": "波浪舞團長"}, {"id": "A26", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人對你眨眼或挑眉", "author": "放電達人"}, {"id": "A27", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人捂住自己的嘴巴（笑或驚訝皆可）", "author": "害羞偵測器"}, {"id": "A28", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人把手伸進自己的口袋找東西", "author": "哆啦A夢"}, {"id": "A29", "category": "action", "categoryLabel": "動作類", "difficulty": 1, "text": "讓任一人用手指指著某樣物品或方向", "author": "導覽手勢"}, {"id": "A30", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人閉上眼睛超過 2 秒（不是睡著也算）", "author": "冥想老師"}, {"id": "A31", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人輕輕敲桌子或敲杯子超過 2 下", "author": "節奏鼓手"}, {"id": "A32", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人轉動自己的脖子或伸懶腰", "author": "復健科醫生"}, {"id": "A33", "category": "action", "categoryLabel": "動作類", "difficulty": 1, "text": "讓任一人把兩隻手掌合在一起（搓手、拍手、祈禱皆可）", "author": "許願精靈"}, {"id": "A34", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人主動幫你調整椅背、空調方向或桌上擺設", "author": "環境工程師"}, {"id": "A35", "category": "action", "categoryLabel": "動作類", "difficulty": 3, "text": "讓任一人拿起杯子或飲料「聞一下」味道", "author": "聞香師"}, {"id": "A36", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人雙手比出「愛心」或「剪刀」手勢", "author": "拍照指導"}, {"id": "A37", "category": "action", "categoryLabel": "動作類", "difficulty": 3, "text": "讓任一人用手背貼在自己的額頭或脖子（量溫度或擦汗）", "author": "保健室阿姨"}, {"id": "A38", "category": "action", "categoryLabel": "動作類", "difficulty": 1, "text": "讓任一人把眼鏡推一下，或撥弄劉海／頭髮兩次", "author": "形象顧問"}, {"id": "A39", "category": "action", "categoryLabel": "動作類", "difficulty": 3, "text": "讓任一人原地轉半圈或轉一圈", "author": "旋轉木馬"}, {"id": "A40", "category": "action", "categoryLabel": "動作類", "difficulty": 3, "text": "讓任一人對你做一個「噓」的動作", "author": "圖書館管理員"}, {"id": "A41", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人把雙手高舉比出「投降」或「不知道」攤手", "author": "無辜選手"}, {"id": "A42", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人打開自己的包包或錢包檢查裡面", "author": "安檢人員"}, {"id": "A43", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人把腳抬起來看鞋底，或把腳翹到另一腳上", "author": "姿勢評審"}, {"id": "A44", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人跟你「碰肘」或「碰腳」打招呼", "author": "防疫先鋒"}, {"id": "A45", "category": "action", "categoryLabel": "動作類", "difficulty": 3, "text": "讓任一人伸手按某樣東西的開關、按鈕或假裝聲控", "author": "電器測試員"}, {"id": "A46", "category": "action", "categoryLabel": "動作類", "difficulty": 1, "text": "讓任一人幫你開瓶蓋、撕包裝或抽衛生紙", "author": "開罐小幫手"}, {"id": "A47", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人把手放在胸口（驚嚇、感動或裝無辜）", "author": "八點檔演員"}, {"id": "A48", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人把手機舉起來對著現場拍一張照（自拍不算）", "author": "隨行攝影師"}, {"id": "A49", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人用雙手比出「這麼大」的距離感", "author": "釣魚選手"}, {"id": "A50", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人捏自己的臉頰、下巴或耳朵", "author": "確認作夢組"}, {"id": "A51", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人將一張紙、衛生紙或收據折起來", "author": "摺紙達人"}, {"id": "A52", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人對你豎起大拇指以外的任意單根手指（比 1、比小指等）", "author": "約定大使"}, {"id": "A53", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人用力拍自己大腿或桌子一下", "author": "相聲觀眾"}, {"id": "A54", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人在椅子上左右搖晃或轉動椅子", "author": "兒童樂園"}, {"id": "A55", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人伸出手指滑動你的手機螢幕", "author": "代滑專員"}, {"id": "A56", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人做一個「揮手趕走什麼」的動作", "author": "驅蚊大隊"}, {"id": "A57", "category": "action", "categoryLabel": "動作類", "difficulty": 3, "text": "讓任一人用鼻子用力聞周圍空氣", "author": "緝毒犬隊"}, {"id": "A58", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人幫你把滑落的東西撿起來", "author": "地心引力組"}, {"id": "A59", "category": "action", "categoryLabel": "動作類", "difficulty": 1, "text": "讓任一人把眉毛皺在一起露出疑惑表情", "author": "問號製造機"}, {"id": "A60", "category": "action", "categoryLabel": "動作類", "difficulty": 3, "text": "讓任一人把手掌貼在桌上比大小", "author": "掌紋老師"}, {"id": "A61", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人故意或自然地甩一下手（像甩水珠或手痠）", "author": "手部伸展"}, {"id": "A62", "category": "action", "categoryLabel": "動作類", "difficulty": 3, "text": "讓任一人踮起腳尖站一下或拿東西", "author": "長高秘方"}, {"id": "A63", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人張大嘴巴發出「啊～」的動作", "author": "牙醫助理"}, {"id": "A64", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人摸一下自己坐的椅子或旁邊的牆面", "author": "材質鑑定"}, {"id": "A65", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人把雙手伸出來像要接住什麼東西一樣", "author": "守門員"}, {"id": "A66", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人主動翻轉某張菜單、傳單、卡片或杯墊", "author": "翻面魔術師"}, {"id": "A67", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人用雙手捧著杯子或碗", "author": "暖心廣告"}, {"id": "A68", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人向你伸出拳頭或手掌示意「拿過來」", "author": "收稅官"}, {"id": "A69", "category": "action", "categoryLabel": "動作類", "difficulty": 2, "text": "讓任一人主動把自己的袖子捲起來或拉下來", "author": "氣溫調節員"}, {"id": "A70", "category": "action", "categoryLabel": "動作類", "difficulty": 3, "text": "讓任一人在你面前做出「發球／丟東西」的假動作或真動作", "author": "棒球教練"}, {"id": "B01", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人離開座位超過 1 分鐘或主動換位子", "author": "風水大師"}, {"id": "B02", "category": "behavior", "categoryLabel": "行為類", "difficulty": 1, "text": "讓任一人主動分你一口零食、飲料或食物", "author": "試吃大使"}, {"id": "B03", "category": "behavior", "categoryLabel": "行為類", "difficulty": 1, "text": "讓任一人主動拿手機幫大家查一件事", "author": "Google 代言人"}, {"id": "B04", "category": "behavior", "categoryLabel": "行為類", "difficulty": 1, "text": "故意裝沒聽清楚，讓任一人把剛才的話再重複一遍", "author": "回音谷"}, {"id": "B05", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動開啟一個全新的話題", "author": "破冰船長"}, {"id": "B06", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人在你面前明顯地嘆一口氣", "author": "壓力釋放組"}, {"id": "B07", "category": "behavior", "categoryLabel": "行為類", "difficulty": 3, "text": "讓任一人被你逗笑到拍桌或身體後仰", "author": "笑點狙擊手"}, {"id": "B08", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動提議「要不要吃東西／喝飲料／點外送」", "author": "外送福委"}, {"id": "B09", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "故意沉默不接話，讓任一人受不了尷尬先開口打破沉默", "author": "冷場忍者"}, {"id": "B10", "category": "behavior", "categoryLabel": "行為類", "difficulty": 3, "text": "讓任一人答應幫你保守一個裝神弄鬼的小秘密", "author": "秘密銀行"}, {"id": "B11", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "故意把話題岔開，讓任一人主動把原本的話題拉回來問你", "author": "懸念製造機"}, {"id": "B12", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人陪你站起來去某處（倒水、拿東西、洗手間）", "author": "揪團跑腿"}, {"id": "B13", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人把外套或包包拿開、穿上或脫掉", "author": "穿搭指揮"}, {"id": "B14", "category": "behavior", "categoryLabel": "行為類", "difficulty": 3, "text": "讓任一人在大家面前替你講話或幫你辯護一次", "author": "辯護律師"}, {"id": "B15", "category": "behavior", "categoryLabel": "行為類", "difficulty": 1, "text": "讓任一人跟你達成一個「下次再約」的口頭約定", "author": "社交達人"}, {"id": "B16", "category": "behavior", "categoryLabel": "行為類", "difficulty": 1, "text": "讓任一人把手機拿給你看照片、影片或貼文（超過 5 秒）", "author": "迷因分享官"}, {"id": "B17", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動傳一句訊息或貼圖給你（在群組或私訊）", "author": "通訊局長"}, {"id": "B18", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "假裝手機或東西快沒電，讓對方主動借你線或提供解決辦法", "author": "電量焦慮組"}, {"id": "B19", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "發起一個小投票（如哪部電影／哪家店），讓一半以上的人舉手", "author": "選委會主委"}, {"id": "B20", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人替你傳話給在場的另一位玩家", "author": "傳聲筒"}, {"id": "B21", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "假裝在思考一個難題，讓對方主動給你建議", "author": "軍師聯盟"}, {"id": "B22", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "拿衛生紙或杯墊折出怪形狀，讓對方主動問你在幹嘛", "author": "手工藝社"}, {"id": "B23", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "把手機亮度調超暗或開怪畫面，讓對方湊過來看發生什麼事", "author": "省電達人"}, {"id": "B24", "category": "behavior", "categoryLabel": "行為類", "difficulty": 1, "text": "故意假裝自己忘了某件小事，讓對方提醒你", "author": "備忘錄精靈"}, {"id": "B25", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動幫你跟另一位朋友拍照或錄影", "author": "網美助理"}, {"id": "B26", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "在大家點餐或選東西時，讓任一人跟著你選同一個選項", "author": "跟風教主"}, {"id": "B27", "category": "behavior", "categoryLabel": "行為類", "difficulty": 1, "text": "讓任一人主動幫你倒水、拿餐具或遞吸管", "author": "貼心服務生"}, {"id": "B28", "category": "behavior", "categoryLabel": "行為類", "difficulty": 3, "text": "把自己的東西故意放歪一點點，讓對方看不下去幫你扶正", "author": "平衡大師"}, {"id": "B29", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動查驗你手機裡的某個 App 或畫面", "author": "資安顧問"}, {"id": "B30", "category": "behavior", "categoryLabel": "行為類", "difficulty": 3, "text": "向大家宣稱某樣東西有神奇功能（其實沒有），讓對方好奇去摸或試", "author": "電視購物"}, {"id": "B31", "category": "behavior", "categoryLabel": "行為類", "difficulty": 3, "text": "讓任一人在跟你對話後，主動把剛才的笑點轉述給第三人", "author": "傳播學系"}, {"id": "B32", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動幫你把多餘的東西（空杯、包裝袋）收掉或丟掉", "author": "環保尖兵"}, {"id": "B33", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人在對話中主動跟你猜拳決定一件事", "author": "猜拳裁判"}, {"id": "B34", "category": "behavior", "categoryLabel": "行為類", "difficulty": 3, "text": "讓任一人主動幫你把話「翻譯」給別人聽", "author": "同步口譯"}, {"id": "B35", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人突然停下原本正在滑手機的動作，專心聽你講超過 15 秒", "author": "演說家"}, {"id": "B36", "category": "behavior", "categoryLabel": "行為類", "difficulty": 1, "text": "讓任一人主動稱讚在場的某樣食物、音樂或環境", "author": "氣氛大師"}, {"id": "B37", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動跟你交換座位旁邊的東西（如交換醬料、交換杯墊）", "author": "物物交換"}, {"id": "B38", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動拿出他自己包包裡的某樣東西給你看（護唇膏、耳機等）", "author": "開箱評測員"}, {"id": "B39", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動幫你注意某個東西是不是快掉了或快灑出來", "author": "安全巡邏員"}, {"id": "B40", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人在聊天中主動說出「欸我突然想到…」（打斷原本話題）", "author": "靈感捕手"}, {"id": "B41", "category": "behavior", "categoryLabel": "行為類", "difficulty": 3, "text": "故意唱兩句跑調或只唱一半的歌，讓對方忍不住接下去唱", "author": "KTV 主唱"}, {"id": "B42", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動問你要不要借用他的某樣東西（衛生紙、外套、筆）", "author": "愛心補給站"}, {"id": "B43", "category": "behavior", "categoryLabel": "行為類", "difficulty": 1, "text": "讓任一人主動陪你一起看同一個手機螢幕或菜單超過 10 秒", "author": "同桌夥伴"}, {"id": "B44", "category": "behavior", "categoryLabel": "行為類", "difficulty": 3, "text": "讓任一人主動改變他原本的決定（如改點別的、改選別的選項）", "author": "說服力大師"}, {"id": "B45", "category": "behavior", "categoryLabel": "行為類", "difficulty": 1, "text": "讓任一人在你站起來時問你「你要去哪？」", "author": "門禁管理員"}, {"id": "B46", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動幫你找一個你假裝弄不見的小東西", "author": "尋寶獵人"}, {"id": "B47", "category": "behavior", "categoryLabel": "行為類", "difficulty": 1, "text": "讓任一人主動跟你抱怨同一件事（塞車、太貴、太熱等）", "author": "吐苦水同盟"}, {"id": "B48", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動提起一個「你們以前一起去過的地方」", "author": "時光旅人"}, {"id": "B49", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動說出「我來吧」並搶先做某件小事", "author": "英雄救美組"}, {"id": "B50", "category": "behavior", "categoryLabel": "行為類", "difficulty": 3, "text": "讓任一人在你面前不小心（或故意）模仿動物、機器或音效聲", "author": "擬聲詞專家"}, {"id": "B51", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人在場對另一個人做一次「小聲講悄悄話」", "author": "密謀偵探"}, {"id": "B52", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動開啟手機的計時器、鬧鐘、地圖或計算機", "author": "工具人隊長"}, {"id": "B53", "category": "behavior", "categoryLabel": "行為類", "difficulty": 1, "text": "讓任一人主動把自己的飲料或食物推到你方便拿的位置", "author": "餐桌外交官"}, {"id": "B54", "category": "behavior", "categoryLabel": "行為類", "difficulty": 1, "text": "讓任一人主動問在場大家「有沒有人要…？」", "author": "團購召集人"}, {"id": "B55", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動把你剛剛講錯的小資訊更正回來（時間、地點、名字）", "author": "事實查核"}, {"id": "B56", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人在聊天中主動拿出一個「生活經驗」來安慰你", "author": "張老師信箱"}, {"id": "B57", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動提議要玩某個小遊戲或接下來要去哪續攤", "author": "康樂股長"}, {"id": "B58", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "故意在飲料或食物入口前皺眉，讓對方好奇問「很難喝／很難吃嗎？」", "author": "食安稽查員"}, {"id": "B59", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動幫你按電梯、開門或拉椅子", "author": "紳士淑女會"}, {"id": "B60", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人在你故意問「這要怎麼弄？」時直接伸手幫你操作", "author": "科技客服"}, {"id": "B61", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動對今天聚會的某件事拍手表示贊同", "author": "鼓掌部隊"}, {"id": "B62", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動問你「你今天是不是比較早起／很累／心情很好？」", "author": "狀態觀察員"}, {"id": "B63", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動將某樣東西分成兩份（零食、面紙、帳單等）", "author": "均分大師"}, {"id": "B64", "category": "behavior", "categoryLabel": "行為類", "difficulty": 1, "text": "讓任一人主動跟你核對一個時間或行程（明天、週末、下週）", "author": "行事曆秘書"}, {"id": "B65", "category": "behavior", "categoryLabel": "行為類", "difficulty": 3, "text": "讓任一人在場突然想起自己有一件待辦事項而驚呼", "author": "提醒鬧鐘"}, {"id": "B66", "category": "behavior", "categoryLabel": "行為類", "difficulty": 3, "text": "讓任一人主動把你掉落或遺漏的口頭線索猜成別的意思", "author": "過度解讀組"}, {"id": "B67", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人主動分享一張他覺得最好笑的梗圖或貼文", "author": "迷因供應商"}, {"id": "B68", "category": "behavior", "categoryLabel": "行為類", "difficulty": 2, "text": "讓任一人在你面前主動確認自己的儀容（照鏡子、看手機黑螢幕）", "author": "鏡面反射組"}, {"id": "B69", "category": "behavior", "categoryLabel": "行為類", "difficulty": 1, "text": "讓任一人主動幫你「保留」一個東西（先幫我拿一下、先幫我占位）", "author": "保管處"}, {"id": "B70", "category": "behavior", "categoryLabel": "行為類", "difficulty": 3, "text": "讓任一人主動提議「要不要拍一張合照？」", "author": "團照發起人"}, {"id": "X01", "category": "special", "categoryLabel": "黑底加碼卡", "difficulty": 3, "text": "黑底加碼：讓任一人主動對你說出「你是不是在解任務？」（真的被懷疑反而是你贏！）", "author": "反轉之王"}, {"id": "X02", "category": "special", "categoryLabel": "黑底加碼卡", "difficulty": 3, "text": "黑底加碼：在沒有提問的情況下，讓任一人主動把剛說過的同一句話重複三次", "author": "跳針 DJ"}, {"id": "X03", "category": "special", "categoryLabel": "黑底加碼卡", "difficulty": 3, "text": "黑底加碼：讓兩名不同的玩家在 1 分鐘內都跟你完成同一件事（乾杯／擊掌／笑）", "author": "雙重奏"}, {"id": "X04", "category": "special", "categoryLabel": "黑底加碼卡", "difficulty": 3, "text": "黑底加碼：用你自創的暗號或假規則，騙任一人乖乖跟著做一次動作", "author": "規則詐欺師"}, {"id": "X05", "category": "special", "categoryLabel": "黑底加碼卡", "difficulty": 3, "text": "黑底加碼：成功讓任一人主動替你點一杯你原本沒點過的品項或配料", "author": "味覺改造師"}, {"id": "X06", "category": "special", "categoryLabel": "黑底加碼卡", "difficulty": 3, "text": "黑底加碼：讓一名玩家完全不懷疑地幫你保管一件超莫名其妙的小物超過 5 分鐘", "author": "寄物櫃"}, {"id": "X07", "category": "special", "categoryLabel": "黑底加碼卡", "difficulty": 3, "text": "黑底加碼：在大家面前讓任一人跟你一起比出完全一樣的雙手姿勢合照或對看", "author": "心電感應"}, {"id": "X08", "category": "special", "categoryLabel": "黑底加碼卡", "difficulty": 3, "text": "黑底加碼：讓任一人主動問「這桌上有誰在搞鬼？」後，你成功全身而退沒被抓包", "author": "影帝降臨"}, {"id": "X09", "category": "special", "categoryLabel": "黑底加碼卡", "difficulty": 3, "text": "黑底加碼：你先主動裝可憐喊累或喊餓，讓任一人主動幫你跑腿或拿東西回來", "author": "苦肉計大師"}, {"id": "X10", "category": "special", "categoryLabel": "黑底加碼卡", "difficulty": 3, "text": "黑底加碼：在整場遊戲裡讓同一個人不小心中了你兩張不同任務（可同時結算）", "author": "頭號受害者"}];
+
+  const STORAGE_KEY = "maigegia_mobile_v1";
+  const AVATARS = ["🐱", "🐸", "🦊", "🐼", "👻", "🤖", "🐥", "🐙"];
+  const CATEGORY_META = {
+    language: { label: "語言類", cls: "language", icons: ["💬", "🗣️", "📢", "🗯️"] },
+    action:   { label: "動作類", cls: "action",   icons: ["✋", "👆", "🤝", "🕺"] },
+    behavior: { label: "行為類", cls: "behavior", icons: ["👀", "🎭", "⚡", "🕵️"] },
+    special:  { label: "黑底加碼卡", cls: "special", icons: ["!", "💀", "👑", "🔥"] },
+  };
+  const MODE_LABEL = { honor: "自由心證", confirm: "即時確認", secret: "秘密標記" };
+
+  // Local identity (persisted per phone browser)
+  let session = loadSession();
+  let room = null;
+  let pollTimer = null;
+  let uiTab = "holder";
+  let privacyHidden = false;
+  let selectedAvatar = session.avatar || "🐱";
+  let customDbUrl = session.dbUrl || DEFAULT_FIREBASE_DB_URL;
+
+  function loadSession() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return {
+      playerId: "p_" + Math.random().toString(36).slice(2, 9),
+      name: "",
+      avatar: "🐱",
+      roomCode: "",
+      isHost: false,
+      sound: true,
+      dbUrl: DEFAULT_FIREBASE_DB_URL,
+    };
+  }
+  function saveSession() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(session)); } catch (_) {}
+  }
+
+  function isOnlineMode() {
+    const url = (customDbUrl || "").trim().replace(/\/+$/, "");
+    return /^https:\/\/[a-zA-Z0-9._-]+/.test(url);
+  }
+  function dbEndpoint(code) {
+    const base = customDbUrl.trim().replace(/\/+$/, "");
+    return `${base}/rooms/${code}.json`;
+  }
+
+  // === Audio (8-bit Web Audio) ===
+  let audioCtx = null;
+  function ensureAudio() {
+    if (!session.sound) return null;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+  function tone(freq, dur, type = "square", delay = 0, vol = 0.08) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const t0 = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(vol, t0);
+    gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(t0); osc.stop(t0 + dur + 0.02);
+  }
+  function sfxClick() { tone(520, 0.06, "square", 0, 0.06); }
+  function sfxDone() {
+    tone(523, 0.08, "square", 0, 0.07);
+    tone(659, 0.08, "square", 0.08, 0.07);
+    tone(784, 0.14, "square", 0.16, 0.08);
+    tone(1047, 0.18, "triangle", 0.24, 0.09);
+  }
+  function sfxBusted() {
+    tone(240, 0.14, "sawtooth", 0, 0.08);
+    tone(190, 0.16, "sawtooth", 0.12, 0.08);
+    tone(135, 0.26, "sawtooth", 0.24, 0.09);
+    document.body.classList.remove("shake");
+    void document.body.offsetWidth;
+    document.body.classList.add("shake");
+  }
+  function sfxReroll() {
+    [400, 480, 560, 640, 720].forEach((f, i) => tone(f, 0.045, "square", i * 0.04, 0.05));
+  }
+  function sfxSpecial() {
+    [659, 784, 988, 1318].forEach((f, i) => tone(f, 0.12, "triangle", i * 0.08, 0.09));
+  }
+
+  // === Utilities ===
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function nowStr() {
+    const d = new Date();
+    return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function showToast(msg, kind = "") {
+    const wrap = document.getElementById("toastWrap");
+    const el = document.createElement("div");
+    el.className = `toast ${kind}`;
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = "0"; el.style.transition = "opacity 0.2s";
+      setTimeout(() => el.remove(), 220);
+    }, 2400);
+  }
+  function openModal(html, onBind) {
+    const backdrop = document.getElementById("modalBackdrop");
+    const card = document.getElementById("modalCard");
+    card.innerHTML = html;
+    backdrop.classList.remove("hidden");
+    backdrop.onclick = (e) => { if (e.target === backdrop) closeModal(); };
+    if (onBind) onBind(card);
+  }
+  function closeModal() { document.getElementById("modalBackdrop").classList.add("hidden"); }
+
+  function cardIcon(card) {
+    const meta = CATEGORY_META[card.category] || CATEGORY_META.behavior;
+    const hash = Array.from(card.id).reduce((s, ch) => s + ch.charCodeAt(0), 0);
+    return meta.icons[hash % meta.icons.length];
+  }
+  function getAllPool() {
+    return [...SECRET_POOL, ...((room && room.customCards) ? room.customCards : [])];
+  }
+  function getCardById(id) {
+    return getAllPool().find(c => c.id === id);
+  }
+
+  function drawOneCard(allowSpecialChance = false) {
+    const all = getAllPool();
+    const used = new Set((room && room.usedCardIds) || []);
+    const inHands = new Set();
+    Object.values((room && room.players) || {}).forEach(p => {
+      (p.hand || []).forEach(h => inHands.add(h.cardId));
+    });
+
+    if (allowSpecialChance && room && room.settings.specialChance > 0) {
+      if (Math.random() * 100 < room.settings.specialChance) {
+        const sp = all.filter(c => c.category === "special" && !inHands.has(c.id));
+        if (sp.length > 0) return shuffle(sp)[0];
+      }
+    }
+
+    const normal = all.filter(c => c.category !== "special");
+    const fresh = normal.filter(c => !used.has(c.id) && !inHands.has(c.id));
+    if (fresh.length > 0) return shuffle(fresh)[0];
+    const notHeld = normal.filter(c => !inHands.has(c.id));
+    if (notHeld.length > 0) {
+      room.usedCardIds = [];
+      return shuffle(notHeld)[0];
+    }
+    return shuffle(normal)[0];
+  }
+
+  function makeHand() {
+    const hand = [];
+    if (!room.usedCardIds) room.usedCardIds = [];
+    for (let i = 0; i < 5; i++) {
+      const c = drawOneCard(false);
+      room.usedCardIds.push(c.id);
+      hand.push({ cardId: c.id, status: "active", targetId: null, bustedById: null });
+    }
+    return hand;
+  }
+
+  function addLog(type, text) {
+    if (!room.logs) room.logs = [];
+    room.logs.unshift({ type, text, time: nowStr() });
+    if (room.logs.length > 50) room.logs.pop();
+  }
+
+  // === Sync Layer (Firebase REST OR Local Fallback) ===
+  function stopPolling() {
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+  }
+  function startPolling() {
+    stopPolling();
+    if (!isOnlineMode() || !room || !room.code) return;
+    pollTimer = setInterval(async () => {
+      try {
+        const res = await fetch(dbEndpoint(room.code));
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.code) {
+          room = data;
+          render();
+        }
+      } catch (_) {}
+    }, 2200);
+  }
+
+  async function pushRoom() {
+    if (!room) return;
+    room.updatedAt = Date.now();
+    if (isOnlineMode()) {
+      try {
+        await fetch(dbEndpoint(room.code), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(room),
+        });
+      } catch (_) {
+        showToast("連線同步失敗，請確認網路與資料庫網址", "bad");
+      }
+    } else {
+      try { localStorage.setItem("maigegia_local_room_" + room.code, JSON.stringify(room)); } catch (_) {}
+    }
+  }
+
+  async function fetchRoom(code) {
+    if (isOnlineMode()) {
+      const res = await fetch(dbEndpoint(code));
+      if (!res.ok) return null;
+      return await res.json();
+    } else {
+      try {
+        const raw = localStorage.getItem("maigegia_local_room_" + code);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) { return null; }
+    }
+  }
+
+  // === Room Lifecycle ===
+  async function createRoom(name, avatar) {
+    const code = String(Math.floor(1000 + Math.random() * 9000));
+    session.name = name;
+    session.avatar = avatar;
+    session.roomCode = code;
+    session.isHost = true;
+    saveSession();
+
+    room = {
+      code,
+      hostId: session.playerId,
+      started: false,
+      revealed: false,
+      settings: {
+        judgeMode: "confirm",
+        targetScore: 5,
+        specialChance: 25,
+      },
+      customCards: [],
+      usedCardIds: [],
+      players: {},
+      pendingConfirmations: [],
+      logs: [],
+    };
+    room.players[session.playerId] = {
+      id: session.playerId,
+      name,
+      avatar,
+      score: 0,
+      rerolls: 0,
+      caughtCount: 0,
+      catchSuccess: 0,
+      catchMiss: 0,
+      victimCount: 0,
+      hand: [],
+    };
+    addLog("info", `${avatar}${name} 建立了房間 ${code}`);
+    await pushRoom();
+    startPolling();
+    sfxDone();
+    render();
+  }
+
+  async function joinRoom(code, name, avatar) {
+    const found = await fetchRoom(code);
+    if (!found) {
+      showToast(`找不到房號 ${code}，請確認房主已開房${isOnlineMode() ? "" : "（目前為單機模式）"}`, "bad");
+      return;
+    }
+    session.name = name;
+    session.avatar = avatar;
+    session.roomCode = code;
+    session.isHost = found.hostId === session.playerId;
+    saveSession();
+    room = found;
+    if (!room.players) room.players = {};
+    if (!room.players[session.playerId]) {
+      room.players[session.playerId] = {
+        id: session.playerId,
+        name,
+        avatar,
+        score: 0,
+        rerolls: 0,
+        caughtCount: 0,
+        catchSuccess: 0,
+        catchMiss: 0,
+        victimCount: 0,
+        hand: room.started ? makeHand() : [],
+      };
+      addLog("info", `${avatar}${name} 加入了房間！`);
+      await pushRoom();
+    }
+    startPolling();
+    sfxDone();
+    render();
+  }
+
+  async function startGame() {
+    if (!room) return;
+    room.started = true;
+    room.revealed = false;
+    room.usedCardIds = [];
+    room.pendingConfirmations = [];
+    Object.values(room.players).forEach(p => {
+      p.score = 0; p.rerolls = 0; p.caughtCount = 0;
+      p.catchSuccess = 0; p.catchMiss = 0; p.victimCount = 0;
+      p.hand = makeHand();
+    });
+    addLog("info", "遊戲開始！每位玩家的手機已收到 5 張秘密任務卡（題庫已隱藏）。");
+    await pushRoom();
+    sfxReroll();
+    showToast("已發牌！小心別被抓包 🤫", "good");
+    uiTab = "holder";
+    render();
+  }
+
+  // === Gameplay Actions (Strictly per-phone own card view!) ===
+  function myPlayer() {
+    return (room && room.players && room.players[session.playerId]) || null;
+  }
+  function otherPlayers() {
+    return Object.values((room && room.players) || {}).filter(p => p.id !== session.playerId);
+  }
+
+  function completeSlot(slotIndex) {
+    const me = myPlayer();
+    const slot = me.hand[slotIndex];
+    const card = getCardById(slot.cardId);
+    const mode = room.settings.judgeMode;
+    const others = otherPlayers();
+
+    if (mode === "honor" || others.length === 0) {
+      applySuccess(me, slotIndex, null, false);
+      return;
+    }
+
+    openModal(`
+      <div class="modal-head">
+        <h3 class="modal-title">${mode === "confirm" ? "🔔 選擇要確認的對象" : "🤫 秘密標記（記錄目標）"}</h3>
+        <button class="px-btn" id="mClose">✕</button>
+      </div>
+      <div class="small-hint">任務：${escapeHtml(card.text)}</div>
+      <div class="grid-2">
+        ${others.map(o => `<button class="px-btn" data-tid="${o.id}">${o.avatar} ${escapeHtml(o.name)}</button>`).join("")}
+      </div>
+      ${mode === "secret" ? `<button class="px-btn px-btn-blue" id="noTargetBtn">不記名直接秘密標記</button>` : ""}
+    `, (m) => {
+      m.querySelector("#mClose").addEventListener("click", closeModal);
+      m.querySelectorAll("[data-tid]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const tid = btn.dataset.tid;
+          const target = room.players[tid];
+          closeModal();
+          if (mode === "confirm") {
+            slot.status = "pending";
+            slot.targetId = tid;
+            if (!room.pendingConfirmations) room.pendingConfirmations = [];
+            room.pendingConfirmations.push({
+              id: "cf_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+              ownerId: me.id,
+              slotIndex,
+              cardId: card.id,
+              cardText: card.text,
+              targetId: tid,
+              time: nowStr(),
+            });
+            addLog("info", `${me.avatar}${me.name} 向 ${target.avatar}${target.name} 發起任務確認。`);
+            sfxClick();
+            showToast(`已送到 ${target.name} 手機等待確認！`);
+            await pushRoom();
+            render();
+          } else {
+            applySuccess(me, slotIndex, tid, true);
+          }
+        });
+      });
+      const nt = m.querySelector("#noTargetBtn");
+      if (nt) nt.addEventListener("click", () => { closeModal(); applySuccess(me, slotIndex, null, true); });
+    });
+  }
+
+  async function applySuccess(owner, slotIndex, targetId, isSecret) {
+    const slot = owner.hand[slotIndex];
+    const card = getCardById(slot.cardId);
+    const pts = card.category === "special" ? 2 : 1;
+    slot.status = isSecret ? "secret_done" : "done";
+    slot.targetId = targetId || null;
+    owner.score += pts;
+    owner.rerolls += 1;
+    if (targetId && room.players[targetId]) room.players[targetId].victimCount += 1;
+    sfxDone();
+    if (isSecret) {
+      addLog("info", `${owner.avatar}${owner.name} 秘密標記完成一張任務（+1 重抽券）`);
+      showToast("秘密標記完成！獲得 1 張重抽券 🎫", "good");
+    } else {
+      addLog(card.category === "special" ? "special" : "success",
+        `${owner.avatar}${owner.name} 搞定任務 +${pts} 分、+1 重抽券`);
+      showToast(`🎉 搞定！+${pts} 分、+1 重抽券 🎫`, "good");
+    }
+    await pushRoom();
+    render();
+  }
+
+  async function resolveConf(confId, ok) {
+    const list = room.pendingConfirmations || [];
+    const idx = list.findIndex(c => c.id === confId);
+    if (idx === -1) return;
+    const cf = list[idx];
+    list.splice(idx, 1);
+    const owner = room.players[cf.ownerId];
+    const target = room.players[cf.targetId];
+    if (!owner || !owner.hand[cf.slotIndex]) { await pushRoom(); render(); return; }
+    if (ok) {
+      await applySuccess(owner, cf.slotIndex, cf.targetId, false);
+    } else {
+      owner.hand[cf.slotIndex].status = "active";
+      owner.hand[cf.slotIndex].targetId = null;
+      sfxBusted();
+      addLog("miss", `${target ? target.name : "目標"} 否認了 ${owner.name} 的任務確認。`);
+      showToast("已退回進行中", "bad");
+      await pushRoom();
+      render();
+    }
+  }
+
+  function selfMarkBusted(slotIndex) {
+    const me = myPlayer();
+    const slot = me.hand[slotIndex];
+    const others = otherPlayers();
+    if (others.length === 0) {
+      slot.status = "busted";
+      me.caughtCount += 1;
+      sfxBusted();
+      addLog("busted", `🚨 ${me.avatar}${me.name} 有一張任務被抓包了！紅卡留在手牌。`);
+      pushRoom().then(render);
+      return;
+    }
+    openModal(`
+      <div class="modal-head">
+        <h3 class="modal-title">💥 這張卡被誰抓包了？</h3>
+        <button class="px-btn" id="mClose">✕</button>
+      </div>
+      <div class="small-hint">被抓包後<strong>紅卡會留在你的手牌裡佔位</strong>，必須完成別張任務賺重抽券才能洗掉！</div>
+      <div class="grid-2">
+        ${others.map(o => `<button class="px-btn px-btn-red" data-bid="${o.id}">${o.avatar} ${escapeHtml(o.name)}</button>`).join("")}
+      </div>
+    `, (m) => {
+      m.querySelector("#mClose").addEventListener("click", closeModal);
+      m.querySelectorAll("[data-bid]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const bid = btn.dataset.bid;
+          const catcher = room.players[bid];
+          slot.status = "busted";
+          slot.bustedById = bid;
+          me.caughtCount += 1;
+          if (catcher) catcher.catchSuccess += 1;
+          closeModal();
+          sfxBusted();
+          addLog("busted", `🚨 ${catcher ? catcher.avatar + catcher.name : "有人"} 抓包了 ${me.avatar}${me.name} 一張任務！紅卡留在手牌。`);
+          showToast("紅卡已留在手牌！快解別張賺重抽券洗掉", "bad");
+          await pushRoom();
+          render();
+        });
+      });
+    });
+  }
+
+  async function rerollSlot(slotIndex) {
+    const me = myPlayer();
+    const slot = me.hand[slotIndex];
+    if (me.rerolls < 1) {
+      showToast("重抽券不足！完成 1 張任務可獲得 1 張 🎫", "bad");
+      return;
+    }
+    const prevStatus = slot.status;
+    const nc = drawOneCard(true);
+    room.usedCardIds.push(nc.id);
+    me.rerolls -= 1;
+    slot.cardId = nc.id;
+    slot.status = "active";
+    slot.targetId = null;
+    slot.bustedById = null;
+
+    if (nc.category === "special") {
+      sfxSpecial();
+      addLog("special", `✨ ${me.avatar}${me.name} 重抽竟然觸發黑底加碼卡彩蛋！`);
+      showToast("✨ 抽中黑底加碼卡（完成 +2 分）！", "good");
+    } else {
+      sfxReroll();
+      addLog("info", `🎫 ${me.avatar}${me.name} 花 1 券重抽換牌${prevStatus === "busted" ? "（洗掉紅卡）" : ""}。`);
+      showToast(`已重抽！剩餘重抽券：${me.rerolls} 張`);
+    }
+    await pushRoom();
+    render();
+  }
+
+  function openCatchModal() {
+    const me = myPlayer();
+    const others = otherPlayers();
+    if (others.length === 0) {
+      showToast("房間目前只有你一人，邀請朋友加入吧！", "bad");
+      return;
+    }
+    openModal(`
+      <div class="modal-head">
+        <h3 class="modal-title">🚨 發起抓包（不限次數！）</h3>
+        <button class="px-btn" id="mClose">✕</button>
+      </div>
+      <div class="small-hint">先在現場口頭喊出你的猜測！如果猜中，請對方在自己手機上點該張卡的「💥 被抓包」並選你，紅卡就會留在對方手牌！</div>
+      <div class="field-group">
+        <label class="field-label" for="ctTarget">你懷疑誰？</label>
+        <select class="px-select" id="ctTarget">
+          ${others.map(o => `<option value="${o.id}">${o.avatar} ${escapeHtml(o.name)}</option>`).join("")}
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="ctNote">你的猜測備註（選填）</label>
+        <input class="px-input" id="ctNote" placeholder="例如：你是不是想騙我說真的假的？" />
+      </div>
+      <button class="px-btn px-btn-yellow" id="ctMissBtn">😅 我猜錯了（記一次誤猜）</button>
+    `, (m) => {
+      m.querySelector("#mClose").addEventListener("click", closeModal);
+      m.querySelector("#ctMissBtn").addEventListener("click", async () => {
+        const tid = m.querySelector("#ctTarget").value;
+        const note = m.querySelector("#ctNote").value.trim();
+        const tg = room.players[tid];
+        me.catchMiss += 1;
+        addLog("miss", `😅 ${me.avatar}${me.name} 猜錯 ${tg.avatar}${tg.name}${note ? `（「${note}」）` : ""}（不限次數可繼續抓）`);
+        closeModal();
+        sfxClick();
+        showToast("已記錄誤猜，下次一定抓到！");
+        await pushRoom();
+        render();
+      });
+    });
+  }
+
+  function openSummaryModal() {
+    const players = Object.values(room.players || {}).sort((a, b) => b.score - a.score || b.catchSuccess - a.catchSuccess);
+    const maxScore = Math.max(0, ...players.map(p => p.score));
+    const maxCatch = Math.max(0, ...players.map(p => p.catchSuccess));
+    const maxVictim = Math.max(0, ...players.map(p => p.victimCount));
+    const maxMiss = Math.max(0, ...players.map(p => p.catchMiss));
+
+    openModal(`
+      <div class="modal-head">
+        <h3 class="modal-title">🏆 本局大揭曉戰績</h3>
+        <button class="px-btn" id="mClose">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${players.map((p, idx) => {
+          const badges = [];
+          if (maxScore > 0 && p.score === maxScore) badges.push("🎭 最佳影帝");
+          if (maxCatch > 0 && p.catchSuccess === maxCatch) badges.push("🕵️ 名偵探");
+          if (maxVictim > 0 && p.victimCount === maxVictim) badges.push("🎣 最易上鉤");
+          if (maxMiss >= 2 && p.catchMiss === maxMiss) badges.push("🔫 亂槍打鳥");
+          return `
+            <div style="border:3px solid var(--ink);border-radius:7px;background:#fff;padding:8px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                <strong>#${idx + 1} ${p.avatar} ${escapeHtml(p.name)}</strong>
+                <span style="font-weight:900;">${p.score} 分 · 🎫${p.rerolls}</span>
+              </div>
+              <div class="small-hint" style="margin-bottom:4px;">抓包 ${p.catchSuccess} · 誤猜 ${p.catchMiss} · 被抓 ${p.caughtCount} · 上鉤 ${p.victimCount}</div>
+              ${badges.length ? `<div class="trophy-row" style="margin-bottom:5px;">${badges.map(b => `<span class="trophy-badge">${b}</span>`).join("")}</div>` : ""}
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                ${(p.hand || []).map(h => {
+                  const c = getCardById(h.cardId);
+                  const ico = (h.status === "done" || h.status === "secret_done") ? "🟢" : h.status === "busted" ? "🔴" : "🟡";
+                  return `<div style="font-size:11px;font-weight:700;">${ico} ${escapeHtml(c ? c.text : h.cardId)}</div>`;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+      ${session.isHost ? `<button class="px-btn px-btn-green" id="replayBtn">🔄 重新發牌開新局</button>` : ""}
+    `, (m) => {
+      m.querySelector("#mClose").addEventListener("click", closeModal);
+      const rb = m.querySelector("#replayBtn");
+      if (rb) rb.addEventListener("click", () => { closeModal(); startGame(); });
+    });
+  }
+
+  // === Views ===
+  function renderLobby(container) {
+    document.getElementById("bottomNav").classList.add("hidden");
+    document.getElementById("roomBadge").classList.add("hidden");
+    const online = isOnlineMode();
+
+    container.innerHTML = `
+      <div class="panel px-box">
+        <h2 class="panel-title">🎲 加入或建立派對房間</h2>
+        <div class="small-hint">每個人在<strong>自己手機</strong>操作，只會看到<strong>自己的 5 張秘密任務卡</strong>，題庫完全隱藏不會劇透！</div>
+
+        <div class="field-group">
+          <div class="field-label">選擇你的像素頭像</div>
+          <div class="avatar-grid">
+            ${AVATARS.map(av => `<button class="avatar-opt ${selectedAvatar === av ? "selected" : ""}" data-av="${av}">${av}</button>`).join("")}
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="nickInput">你的暱稱</label>
+          <input class="px-input" id="nickInput" maxlength="10" placeholder="例如：阿傑" value="${escapeHtml(session.name)}" />
+        </div>
+
+        <button class="px-btn px-btn-green" style="padding:11px;font-size:15px;" id="createRoomBtn">➕ 我是房主：建立新房間</button>
+
+        <div class="divider"></div>
+        <div class="field-group">
+          <label class="field-label" for="joinCodeInput">輸入 4 碼房號加入朋友房間</label>
+          <div style="display:flex;gap:6px;">
+            <input class="px-input" id="joinCodeInput" inputmode="numeric" maxlength="4" placeholder="例如：8842" />
+            <button class="px-btn px-btn-yellow" id="joinRoomBtn" style="white-space:nowrap;padding:0 16px;">加入</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="field-group">
+          <label class="field-label" for="fbUrlInput">連線設定：Firebase 即時資料庫網址（${online ? "已啟用真多人連線" : "未填則為本機試玩"}）</label>
+          <input class="px-input" id="fbUrlInput" placeholder="https://xxx-default-rtdb.asia-southeast1.firebasedatabase.app" value="${escapeHtml(customDbUrl)}" style="font-size:12px;" />
+          <div class="small-hint">把免費的 Firebase Realtime Database 網址貼在這裡（或寫進檔案最上方的 DEFAULT_FIREBASE_DB_URL），所有手機就能跨網路即時同步！</div>
+        </div>
+      </div>
+    `;
+
+    container.querySelectorAll("[data-av]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedAvatar = btn.dataset.av;
+        session.avatar = selectedAvatar;
+        saveSession();
+        sfxClick();
+        renderLobby(container);
+      });
+    });
+    container.querySelector("#fbUrlInput").addEventListener("change", (e) => {
+      customDbUrl = e.target.value.trim();
+      session.dbUrl = customDbUrl;
+      saveSession();
+      renderHeaderStatus();
+      renderLobby(container);
+    });
+    container.querySelector("#createRoomBtn").addEventListener("click", () => {
+      const name = container.querySelector("#nickInput").value.trim() || "房主";
+      createRoom(name, selectedAvatar);
+    });
+    container.querySelector("#joinRoomBtn").addEventListener("click", () => {
+      const name = container.querySelector("#nickInput").value.trim() || "玩家";
+      const code = container.querySelector("#joinCodeInput").value.trim();
+      if (code.length !== 4) { showToast("請輸入 4 碼數字房號", "bad"); return; }
+      joinRoom(code, name, selectedAvatar);
+    });
+  }
+
+  function renderWaitingRoom(container) {
+    document.getElementById("bottomNav").classList.add("hidden");
+    const players = Object.values(room.players || {});
+    const shareUrl = `${location.href.split("#")[0].split("?")[0]}?room=${room.code}`;
+    container.innerHTML = `
+      <div class="panel px-box">
+        <h2 class="panel-title">⏳ 等待大家加入</h2>
+        <div class="room-code-box">
+          <div style="font-size:11px;font-weight:900;opacity:0.85;">請朋友打開網頁輸入房號</div>
+          <div class="room-code-num">${room.code}</div>
+        </div>
+        <div class="grid-2">
+          <button class="px-btn px-btn-blue" id="copyCodeBtn">📋 複製房號</button>
+          <button class="px-btn px-btn-yellow" id="copyLinkBtn">🔗 複製連結</button>
+        </div>
+
+        <div class="divider"></div>
+        <div class="field-label">目前在場玩家（${players.length} 人）</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          ${players.map(p => `
+            <div class="log-item">
+              <span>${p.avatar} <strong>${escapeHtml(p.name)}</strong> ${p.id === room.hostId ? "👑" : ""}</span>
+              <span class="small-hint">已準備</span>
+            </div>
+          `).join("")}
+        </div>
+
+        ${session.isHost ? `
+          <div class="divider"></div>
+          <div class="field-label">判定模式</div>
+          <div class="filter-row">
+            ${[["confirm","🔔 即時確認"],["secret","🤫 秘密標記"],["honor","🤝 自由心證"]].map(([k,lbl]) =>
+              `<button class="px-btn ${room.settings.judgeMode === k ? "is-on" : ""}" data-wm="${k}">${lbl}</button>`
+            ).join("")}
+          </div>
+          <button class="px-btn px-btn-green" style="padding:12px;font-size:15px;" id="startGameBtn">🚀 開始發牌（每人 5 張）</button>
+        ` : `<div class="small-hint" style="text-align:center;">等待房主按下開始發牌…</div>`}
+
+        <button class="px-btn" id="leaveWaitBtn">↩ 離開房間</button>
+      </div>
+    `;
+    container.querySelector("#copyCodeBtn").addEventListener("click", () => copyText(room.code, `已複製房號 ${room.code}`));
+    container.querySelector("#copyLinkBtn").addEventListener("click", () => copyText(shareUrl, "已複製房間連結！"));
+    container.querySelectorAll("[data-wm]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        room.settings.judgeMode = btn.dataset.wm;
+        sfxClick();
+        await pushRoom();
+        render();
+      });
+    });
+    const sb = container.querySelector("#startGameBtn");
+    if (sb) sb.addEventListener("click", startGame);
+    container.querySelector("#leaveWaitBtn").addEventListener("click", leaveRoom);
+  }
+
+  function renderHolderView(container) {
+    const me = myPlayer();
+    if (!me) { renderLobby(container); return; }
+    const myPending = (room.pendingConfirmations || []).filter(c => c.targetId === me.id);
+    const doneCount = (me.hand || []).filter(h => h.status === "done" || h.status === "secret_done").length;
+    const bustedCount = (me.hand || []).filter(h => h.status === "busted").length;
+
+    const pendingHtml = myPending.map(cf => {
+      const ow = room.players[cf.ownerId];
+      return `
+        <div class="pending-banner">
+          <div>🔔 <strong>${ow ? ow.avatar + escapeHtml(ow.name) : "玩家"}</strong> 說他剛剛成功對你完成：</div>
+          <div style="background:#fff;border:2px solid var(--ink);border-radius:4px;padding:5px 8px;">「${escapeHtml(cf.cardText)}」</div>
+          <div class="grid-2">
+            <button class="px-btn px-btn-green" data-ok="${cf.id}">✅ 確實有！</button>
+            <button class="px-btn px-btn-red" data-no="${cf.id}">❌ 沒有這回事</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const cardsHtml = privacyHidden ? `
+      <div class="privacy-cover" id="revealBtn">
+        <div style="font-size:34px;">🙈</div>
+        <div style="font-size:17px;font-weight:900;">已蓋牌防偷看</div>
+        <div style="font-size:12px;">確認旁邊沒人在偷瞄後，點擊掀開</div>
+      </div>
+    ` : (me.hand || []).map((slot, idx) => {
+      const card = getCardById(slot.cardId);
+      if (!card) return "";
+      const isSpecial = card.category === "special";
+      const meta = CATEGORY_META[card.category] || CATEGORY_META.behavior;
+      const stars = "★".repeat(card.difficulty || 1);
+      let stamp = "";
+      if (slot.status === "done") stamp = `<span class="stamp-badge stamp-done">搞定！</span>`;
+      if (slot.status === "secret_done") stamp = `<span class="stamp-badge stamp-secret">秘密標記</span>`;
+      if (slot.status === "pending") stamp = `<span class="stamp-badge stamp-pending">確認中…</span>`;
+      if (slot.status === "busted") {
+        const by = room.players[slot.bustedById];
+        stamp = `<span class="stamp-badge stamp-busted">被${escapeHtml(by ? by.name : "人")}抓包!</span>`;
+      }
+      const canReroll = me.rerolls > 0;
+      const actionsHtml = slot.status === "active" ? `
+        <div class="strip-actions">
+          <button class="px-btn px-btn-green" data-done="${idx}">✅ 搞定${isSpecial ? "(+2)" : ""}</button>
+          <button class="px-btn px-btn-red" data-busted="${idx}">💥 被抓包</button>
+          <button class="px-btn px-btn-yellow" data-reroll="${idx}" ${canReroll ? "" : "disabled"}>🎫 重抽</button>
+        </div>
+      ` : slot.status === "busted" ? `
+        <div class="strip-actions">
+          <button class="px-btn px-btn-yellow" data-reroll="${idx}" ${canReroll ? "" : "disabled"}>
+            ${canReroll ? "🎫 花 1 券洗掉紅卡換新任務！" : "🔒 紅卡卡格中（解別張賺重抽券）"}
+          </button>
+        </div>
+      ` : slot.status === "pending" ? `
+        <div class="strip-actions"><span class="small-hint" style="color:#78350f;">等待對方在手機上按確認…</span></div>
+      ` : `
+        <div class="strip-actions">
+          <span class="small-hint" style="color:${isSpecial ? "#fef08a" : "#14532d"};">已得分 +1 券 🎫</span>
+          <button class="px-btn px-btn-yellow" style="flex:0 0 auto;" data-reroll="${idx}" ${canReroll ? "" : "disabled"}>🎫 換新卡</button>
+        </div>
+      `;
+
+      return `
+        <div class="strip-wrap">
+          <div class="strip-card status-${slot.status} ${isSpecial ? "is-special" : ""}">
+            ${stamp}
+            <div class="strip-main">
+              <div class="strip-content">
+                <div class="strip-meta">
+                  <span class="cat-tag ${meta.cls}">${meta.label}</span>
+                  <span>${stars}</span>
+                  <span style="opacity:0.78;">發起：${escapeHtml(card.author || "玩家")}</span>
+                </div>
+                <div class="strip-text">${escapeHtml(card.text)}</div>
+              </div>
+              <div class="strip-icon-col">
+                <span>${cardIcon(card)}</span>
+                <span class="strip-id">${escapeHtml(card.id)}</span>
+              </div>
+            </div>
+            ${actionsHtml}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    container.innerHTML = `
+      ${pendingHtml}
+      <div class="holder-frame">
+        <div class="holder-header ${me.score >= room.settings.targetScore ? "is-win" : ""}">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:26px;">${me.avatar}</span>
+            <div>
+              <div class="holder-title">${doneCount === 5 ? "全破!" : "搞定"} <span style="font-size:15px;">${escapeHtml(me.name)}</span></div>
+              <span class="mode-badge">判定：${MODE_LABEL[room.settings.judgeMode]}</span>
+            </div>
+          </div>
+          <div class="stats-row">
+            <span class="stat-pill">🏆 ${me.score}/${room.settings.targetScore}</span>
+            <span class="stat-pill reroll">🎫 ${me.rerolls}</span>
+            ${bustedCount ? `<span class="stat-pill" style="background:#fecaca;">🔴 ${bustedCount}</span>` : ""}
+          </div>
+        </div>
+        <div class="slots-list">${cardsHtml}</div>
+        <div class="holder-footer">
+          <button class="px-btn px-btn-red" id="quickCatchBtn">🚨 我要抓包</button>
+          <button class="px-btn" id="hideBtn">${privacyHidden ? "👁️ 掀開" : "🙈 蓋牌防看"}</button>
+          <button class="px-btn px-btn-black" id="summaryBtn">🏆 戰績揭曉</button>
+        </div>
+      </div>
+    `;
+
+    container.querySelectorAll("[data-ok]").forEach(b => b.addEventListener("click", () => resolveConf(b.dataset.ok, true)));
+    container.querySelectorAll("[data-no]").forEach(b => b.addEventListener("click", () => resolveConf(b.dataset.no, false)));
+    container.querySelectorAll("[data-done]").forEach(b => b.addEventListener("click", () => completeSlot(Number(b.dataset.done))));
+    container.querySelectorAll("[data-busted]").forEach(b => b.addEventListener("click", () => selfMarkBusted(Number(b.dataset.busted))));
+    container.querySelectorAll("[data-reroll]").forEach(b => b.addEventListener("click", () => rerollSlot(Number(b.dataset.reroll))));
+    const rv = container.querySelector("#revealBtn");
+    if (rv) rv.addEventListener("click", () => { privacyHidden = false; sfxClick(); render(); });
+    container.querySelector("#quickCatchBtn").addEventListener("click", openCatchModal);
+    container.querySelector("#hideBtn").addEventListener("click", () => { privacyHidden = !privacyHidden; sfxClick(); render(); });
+    container.querySelector("#summaryBtn").addEventListener("click", () => {
+      if (room.revealed || session.isHost) {
+        if (session.isHost && !room.revealed) { room.revealed = true; pushRoom(); }
+        openSummaryModal();
+      } else {
+        showToast("等待房主按「大揭曉」公開全部人的卡夾！", "bad");
+      }
+    });
+  }
+
+  function renderCatchView(container) {
+    const players = Object.values(room.players || {});
+    container.innerHTML = `
+      <div class="panel px-box">
+        <h2 class="panel-title">🚨 抓包雷達（不限次數）</h2>
+        <div class="small-hint">此介面<strong>不公開別人的任務內容</strong>，抓包成功時請對方在自己手機點擊該卡「💥 被抓包」並選擇你的名字。</div>
+        <button class="px-btn px-btn-red" style="padding:10px;" id="catchNowBtn">🚨 記錄誤猜 / 發起抓包</button>
+
+        <div class="divider"></div>
+        <div class="field-label">在場玩家狀態</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          ${players.map(pl => {
+            const done = (pl.hand || []).filter(h => h.status === "done").length;
+            const sec = (pl.hand || []).filter(h => h.status === "secret_done").length;
+            const bus = (pl.hand || []).filter(h => h.status === "busted").length;
+            const act = (pl.hand || []).filter(h => h.status === "active").length;
+            return `
+              <div class="log-item">
+                <div><strong>${pl.avatar} ${escapeHtml(pl.name)}</strong><div class="small-hint">黃 ${act} · 綠 ${done}${sec ? ` · 秘 ${sec}` : ""} · 紅 ${bus}</div></div>
+                <div style="text-align:right;font-size:11px;font-weight:900;"><div>抓包 ${pl.catchSuccess} ／ 誤猜 ${pl.catchMiss}</div><div class="small-hint">🎫 ${pl.rerolls} 券</div></div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="divider"></div>
+        <div class="field-label">即時事件紀錄</div>
+        <div style="display:flex;flex-direction:column;gap:5px;max-height:260px;overflow-y:auto;">
+          ${(room.logs || []).map(l => `
+            <div class="log-item ${l.type === "success" ? "success" : l.type === "busted" ? "busted" : l.type === "miss" ? "miss" : l.type === "special" ? "special" : ""}">
+              <span>${escapeHtml(l.text)}</span><span style="font-size:10px;opacity:0.65;">${l.time}</span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+    container.querySelector("#catchNowBtn").addEventListener("click", openCatchModal);
+  }
+
+  function renderSettingsView(container) {
+    container.innerHTML = `
+      <div class="panel px-box">
+        <h2 class="panel-title">⚙️ 房間與房主設定</h2>
+        <div class="log-item">
+          <span>房號：<strong>${room.code}</strong>（${isOnlineMode() ? "線上即時同步" : "單機測試"}）</span>
+          <button class="px-btn px-btn-blue" style="font-size:11px;padding:4px 8px;" id="copyCodeS">複製</button>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">盲加一張自訂任務卡（不顯示題庫，直接混入牌堆）</div>
+          <textarea class="px-textarea" id="blindCardText" placeholder="寫下只有你們朋友懂的圈內內梗任務…"></textarea>
+          <div class="grid-2">
+            <select class="px-select" id="blindCardCat">
+              <option value="language">語言類（藍）</option>
+              <option value="action">動作類（紅）</option>
+              <option value="behavior">行為類（黃）</option>
+              <option value="special">黑底加碼卡</option>
+            </select>
+            <button class="px-btn px-btn-green" id="addBlindCardBtn">➕ 秘密塞入牌堆</button>
+          </div>
+          <div class="small-hint">目前已秘密加入 ${(room.customCards || []).length} 張自訂卡（為避免劇透，不會顯示清單）。</div>
+        </div>
+
+        ${session.isHost ? `
+          <div class="divider"></div>
+          <div class="field-group">
+            <div class="field-label">判定模式</div>
+            <div class="filter-row">
+              ${[["confirm","🔔 即時確認"],["secret","🤫 秘密標記"],["honor","🤝 自由心證"]].map(([k,lbl]) =>
+                `<button class="px-btn ${room.settings.judgeMode === k ? "is-on" : ""}" data-sm="${k}">${lbl}</button>`
+              ).join("")}
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="tsSel">勝利目標</label>
+              <select class="px-select" id="tsSel">
+                ${[3,4,5,6,8].map(n => `<option value="${n}" ${room.settings.targetScore === n ? "selected" : ""}>先拿 ${n} 分</option>`).join("")}
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="spSel">重抽彩蛋機率</label>
+              <select class="px-select" id="spSel">
+                ${[0,15,25,40,60].map(n => `<option value="${n}" ${room.settings.specialChance === n ? "selected" : ""}>${n}%</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <button class="px-btn px-btn-yellow" id="redealBtn">🔄 全部重發新局</button>
+            <button class="px-btn px-btn-black" id="hostRevealBtn">🏆 大揭曉結算</button>
+          </div>
+        ` : `<div class="small-hint">只有房主可以調整規則與大揭曉結算。</div>`}
+
+        <div class="divider"></div>
+        <button class="px-btn px-btn-red" id="leaveRoomBtn">🚪 離開此房間</button>
+      </div>
+    `;
+    container.querySelector("#copyCodeS").addEventListener("click", () => copyText(room.code, `已複製房號 ${room.code}`));
+    container.querySelector("#addBlindCardBtn").addEventListener("click", async () => {
+      const txt = container.querySelector("#blindCardText").value.trim();
+      if (!txt) { showToast("請先輸入任務內容！", "bad"); return; }
+      const cat = container.querySelector("#blindCardCat").value;
+      if (!room.customCards) room.customCards = [];
+      room.customCards.push({
+        id: "C" + String(room.customCards.length + 1).padStart(2, "0"),
+        category: cat,
+        categoryLabel: CATEGORY_META[cat].label,
+        difficulty: 2,
+        text: txt,
+        author: "秘密發起人",
+      });
+      container.querySelector("#blindCardText").value = "";
+      addLog("info", "有人秘密塞入了 1 張自訂任務卡進牌堆！");
+      sfxDone();
+      showToast("已秘密塞進牌堆！誰抽到算誰倒楣 😈", "good");
+      await pushRoom();
+      renderSettingsView(container);
+    });
+    container.querySelectorAll("[data-sm]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        room.settings.judgeMode = btn.dataset.sm;
+        sfxClick();
+        await pushRoom();
+        render();
+      });
+    });
+    const ts = container.querySelector("#tsSel");
+    if (ts) ts.addEventListener("change", async (e) => { room.settings.targetScore = Number(e.target.value); await pushRoom(); render(); });
+    const sp = container.querySelector("#spSel");
+    if (sp) sp.addEventListener("change", async (e) => { room.settings.specialChance = Number(e.target.value); await pushRoom(); });
+    const rd = container.querySelector("#redealBtn");
+    if (rd) rd.addEventListener("click", startGame);
+    const hr = container.querySelector("#hostRevealBtn");
+    if (hr) hr.addEventListener("click", async () => { room.revealed = true; await pushRoom(); openSummaryModal(); });
+    container.querySelector("#leaveRoomBtn").addEventListener("click", leaveRoom);
+  }
+
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(okMsg, "good")).catch(() => fallbackCopy(text, okMsg));
+    } else fallbackCopy(text, okMsg);
+  }
+  function fallbackCopy(text, okMsg) {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); showToast(okMsg, "good"); } catch (_) {}
+    ta.remove();
+  }
+
+  function leaveRoom() {
+    stopPolling();
+    room = null;
+    session.roomCode = "";
+    session.isHost = false;
+    saveSession();
+    sfxClick();
+    render();
+  }
+
+  function renderHeaderStatus() {
+    const dot = document.getElementById("connDot");
+    const lbl = document.getElementById("connLabel");
+    if (isOnlineMode()) {
+      dot.classList.add("online");
+      lbl.textContent = "多人手機連線中（題庫已隱藏）";
+    } else {
+      dot.classList.remove("online");
+      lbl.textContent = "本機測試模式（填 Firebase 網址即可真連線）";
+    }
+    document.getElementById("soundToggleBtn").textContent = session.sound ? "🔊" : "🔇";
+  }
+
+  function render() {
+    renderHeaderStatus();
+    const main = document.getElementById("mainView");
+    const nav = document.getElementById("bottomNav");
+    const badge = document.getElementById("roomBadge");
+
+    if (!room) {
+      renderLobby(main);
+      return;
+    }
+    badge.classList.remove("hidden");
+    badge.textContent = `房號 ${room.code}`;
+
+    if (!room.started) {
+      renderWaitingRoom(main);
+      return;
+    }
+
+    nav.classList.remove("hidden");
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === uiTab));
+    const myPendingCount = (room.pendingConfirmations || []).filter(c => c.targetId === session.playerId).length;
+    const cb = document.getElementById("catchTabBadge");
+    if (myPendingCount > 0) { cb.textContent = String(myPendingCount); cb.classList.remove("hidden"); }
+    else cb.classList.add("hidden");
+
+    if (uiTab === "holder") renderHolderView(main);
+    else if (uiTab === "catch") renderCatchView(main);
+    else renderSettingsView(main);
+  }
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => { uiTab = btn.dataset.tab; sfxClick(); render(); });
+  });
+  document.getElementById("soundToggleBtn").addEventListener("click", () => {
+    session.sound = !session.sound;
+    saveSession();
+    if (session.sound) sfxClick();
+    renderHeaderStatus();
+  });
+
+  // Auto-fill room code from URL query param ?room=1234
+  window.addEventListener("load", async () => {
+    const params = new URLSearchParams(location.search);
+    const urlRoom = params.get("room");
+    if (session.roomCode && isOnlineMode()) {
+      const f = await fetchRoom(session.roomCode);
+      if (f && f.players && f.players[session.playerId]) {
+        room = f;
+        startPolling();
+      }
+    }
+    render();
+    if (urlRoom && !room) {
+      const inp = document.getElementById("joinCodeInput");
+      if (inp) inp.value = urlRoom.slice(0, 4);
+    }
+  });
+})();
+</script>
+</body>
+</html>
